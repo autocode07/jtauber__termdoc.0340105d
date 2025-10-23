@@ -27,6 +27,7 @@ class HTDM:
                 self.increment_count(address, term, count)
 
     def get_counts(self, prefix=()):
+        """TODO: Implement this function"""
         depth = len(prefix)
         return self.counters[depth][prefix]
 
