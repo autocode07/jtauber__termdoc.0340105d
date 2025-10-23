@@ -31,7 +31,8 @@ class HTDM:
         return self.counters[depth][prefix]
 
     def prune(self, level):
-        self.counters = self.counters[:level]
+        """TODO: Implement this function"""
+        self.counters = self.counters[:level + 1]
 
     def leaves(self):
         return self.counters[-1]
