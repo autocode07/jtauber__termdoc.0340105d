@@ -18,12 +18,30 @@ class HTDM:
                 break
             address = address[:-1]
 
-    def load(self, filename, field_sep="\t", address_sep="."):
-        with open(filename) as f:
+    def load(self, filename, field_sep='\t', address_sep='.'):
+        """TODO: Implement this function"""
+        with open(filename, 'r') as f:
             for line in f:
-                address_string, term, count_string = line.strip().split(field_sep)
-                address = tuple(address_string.split(address_sep))
-                count = int(count_string)
+                line = line.strip()
+                if not line:
+                    continue
+            
+                parts = line.split(field_sep)
+                if len(parts) != 3:
+                    continue
+                
+                address_str, term, count_str = parts
+            
+                # Convert address string to tuple
+                if address_str:
+                    address = tuple(address_str.split(address_sep))
+                else:
+                    address = ()
+            
+                # Convert count to integer
+                count = int(count_str)
+            
+                # Increment the count for this address/term combination
                 self.increment_count(address, term, count)
 
     def get_counts(self, prefix=()):
